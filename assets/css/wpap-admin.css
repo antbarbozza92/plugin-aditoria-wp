@@ -1,0 +1,806 @@
+/**
+ * Estilos do Painel Administrativo - WP Auditoria & Gerenciador de Permissões
+ */
+
+.wpap-wrap {
+    max-width: 1440px;
+    margin: 18px 20px 40px 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+}
+
+.wpap-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    color: #ffffff;
+    padding: 22px 26px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+    margin-bottom: 18px;
+}
+
+.wpap-header-title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.wpap-logo-icon {
+    font-size: 38px;
+    width: 38px;
+    height: 38px;
+    color: #38bdf8;
+}
+
+.wpap-header h1 {
+    color: #ffffff;
+    margin: 0 0 4px 0;
+    font-size: 21px;
+    font-weight: 700;
+    padding: 0;
+}
+
+.wpap-header p {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+.wpap-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.wpap-status-pill.is-active {
+    background: rgba(16, 185, 129, 0.2);
+    color: #6ee7b7;
+    border: 1px solid rgba(16, 185, 129, 0.4);
+}
+
+.wpap-status-pill.is-paused {
+    background: rgba(239, 68, 68, 0.2);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+.wpap-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+/* KPI Cards */
+.wpap-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.wpap-kpi-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.wpap-kpi-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.wpap-kpi-icon .dashicons {
+    font-size: 24px;
+    width: 24px;
+    height: 24px;
+}
+
+.wpap-kpi-icon.is-blue { background: #eff6ff; color: #2563eb; }
+.wpap-kpi-icon.is-green { background: #ecfdf5; color: #059669; }
+.wpap-kpi-icon.is-purple { background: #f5f3ff; color: #7c3aed; }
+.wpap-kpi-icon.is-red { background: #fef2f2; color: #dc2626; }
+
+.wpap-kpi-value {
+    display: block;
+    font-size: 22px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.2;
+}
+
+.wpap-kpi-label {
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* Navegação por Abas */
+.wpap-tabs-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 0;
+}
+
+.wpap-tab-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 11px 18px;
+    text-decoration: none;
+    color: #475569;
+    font-weight: 600;
+    font-size: 13.5px;
+    border-radius: 8px 8px 0 0;
+    border: 1px solid transparent;
+    border-bottom: none;
+    transition: all 0.15s ease;
+}
+
+.wpap-tab-link:hover {
+    color: #0f172a;
+    background: #f8fafc;
+}
+
+.wpap-tab-link.is-active {
+    background: #ffffff;
+    color: #2563eb;
+    border-color: #e2e8f0;
+    margin-bottom: -2px;
+    border-bottom: 2px solid #2563eb;
+}
+
+/* Cards e Tabelas */
+.wpap-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+}
+
+.wpap-card-header {
+    padding: 15px 20px;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+}
+
+.wpap-card-header h3 {
+    margin: 0;
+    font-size: 15px;
+    color: #0f172a;
+}
+
+.wpap-card-body {
+    padding: 18px 20px;
+}
+
+.wpap-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 20px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    align-items: flex-end;
+}
+
+.wpap-filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 150px;
+    flex: 1;
+}
+
+.wpap-filter-group label {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #475569;
+    text-transform: uppercase;
+}
+
+.wpap-filter-group input,
+.wpap-filter-group select {
+    height: 34px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    padding: 0 10px;
+}
+
+.wpap-filter-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.wpap-filter-actions .button {
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.wpap-table-responsive {
+    overflow-x: auto;
+}
+
+.wpap-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.wpap-table th {
+    background: #f1f5f9;
+    color: #334155;
+    font-weight: 600;
+    text-align: left;
+    padding: 11px 14px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.wpap-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+    color: #1e293b;
+}
+
+.wpap-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.wpap-subtext {
+    display: block;
+    font-size: 11.5px;
+    color: #64748b;
+    margin-top: 2px;
+}
+
+.wpap-role-tag {
+    display: inline-block;
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 3px;
+    margin-right: 4px;
+}
+
+.wpap-ip-code,
+.wpap-action-code {
+    display: inline-block;
+    background: #f1f5f9;
+    color: #334155;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 11.5px;
+}
+
+.wpap-cat-label {
+    display: block;
+    font-weight: 600;
+    font-size: 12px;
+    margin-bottom: 2px;
+}
+
+.wpap-badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.wpap-badge.is-info { background: #e0f2fe; color: #0369a1; }
+.wpap-badge.is-warning { background: #fef3c7; color: #b45309; }
+.wpap-badge.is-critical { background: #fee2e2; color: #b91c1c; }
+.wpap-badge.is-success { background: #d1fae5; color: #047857; }
+
+.wpap-empty-state {
+    text-align: center;
+    padding: 40px 20px !important;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.wpap-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+}
+
+.wpap-pagination-links .page-numbers {
+    display: inline-block;
+    padding: 5px 11px;
+    margin-left: 4px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    background: #ffffff;
+    text-decoration: none;
+    color: #1e293b;
+}
+
+.wpap-pagination-links .page-numbers.current {
+    background: #2563eb;
+    color: #ffffff;
+    border-color: #2563eb;
+}
+
+/* Layout de Perfis e Capacidades */
+.wpap-roles-layout {
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+@media (max-width: 1024px) {
+    .wpap-roles-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.wpap-role-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.wpap-role-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid #f1f5f9;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.wpap-role-item:hover {
+    background: #f8fafc;
+}
+
+.wpap-role-item.is-active {
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+}
+
+.wpap-role-item-main strong {
+    display: block;
+    color: #0f172a;
+    font-size: 13.5px;
+}
+
+.wpap-role-item-main code {
+    font-size: 11px;
+    color: #64748b;
+    background: none;
+    padding: 0;
+}
+
+.wpap-role-item-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    font-size: 11.5px;
+    color: #475569;
+}
+
+.wpap-role-cap-badge {
+    background: #e2e8f0;
+    color: #334155;
+    padding: 2px 7px;
+    border-radius: 99px;
+    font-weight: 600;
+    font-size: 11px;
+}
+
+.wpap-role-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 15px 20px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    position: sticky;
+    top: 32px;
+    z-index: 10;
+}
+
+.wpap-role-toolbar-left,
+.wpap-role-toolbar-right {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.wpap-role-name-input {
+    font-weight: 600;
+    height: 34px;
+    min-width: 210px;
+}
+
+.wpap-slug-badge {
+    background: #e2e8f0;
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.wpap-cap-search {
+    height: 34px;
+    min-width: 210px;
+}
+
+.wpap-caps-groups-container {
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.wpap-cap-group-box {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.wpap-cap-group-header {
+    background: #f8fafc;
+    padding: 10px 16px;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.wpap-cap-group-header h4 {
+    margin: 0;
+    font-size: 14px;
+    color: #1e293b;
+}
+
+.wpap-cap-group-count {
+    font-size: 11.5px;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.wpap-cap-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 10px;
+    padding: 14px;
+}
+
+.wpap-cap-checkbox-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.12s ease;
+    background: #ffffff;
+}
+
+.wpap-cap-checkbox-card:hover {
+    border-color: #93c5fd;
+    background: #f8fafc;
+}
+
+.wpap-cap-checkbox-card.is-checked {
+    border-color: #3b82f6;
+    background: #eff6ff;
+}
+
+.wpap-cap-checkbox-card input[type="checkbox"] {
+    margin-top: 3px;
+}
+
+.wpap-cap-card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.wpap-cap-slug {
+    font-size: 12px;
+    font-weight: 600;
+    color: #0f172a;
+    background: none;
+    padding: 0;
+    word-break: break-all;
+}
+
+.wpap-cap-desc {
+    font-size: 11.5px;
+    color: #64748b;
+    line-height: 1.35;
+}
+
+/* Formulários e Botões */
+.wpap-form-field {
+    margin-bottom: 12px;
+}
+
+.wpap-form-field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 4px;
+}
+
+.wpap-form-field input[type="text"],
+.wpap-form-field input[type="number"],
+.wpap-form-field select {
+    width: 100%;
+    height: 34px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 0 10px;
+}
+
+.wpap-btn-danger {
+    color: #dc2626 !important;
+    border-color: #fca5a5 !important;
+}
+
+.wpap-btn-danger:hover {
+    background: #fef2f2 !important;
+    border-color: #dc2626 !important;
+}
+
+/* Editor Individual de Usuário */
+.wpap-user-editor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: #eff6ff;
+}
+
+.wpap-user-top-panels {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+@media (max-width: 960px) {
+    .wpap-user-top-panels {
+        grid-template-columns: 1fr;
+    }
+}
+
+.wpap-subpanel {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 16px;
+    background: #f8fafc;
+}
+
+.wpap-subpanel h4 {
+    margin: 0 0 8px 0;
+    font-size: 14px;
+    color: #0f172a;
+}
+
+.wpap-lock-panel {
+    background: #fff1f2;
+    border-color: #fecdd3;
+}
+
+.wpap-user-roles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.wpap-role-check-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff;
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.wpap-user-cap-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 10px;
+    padding: 14px;
+    background: #ffffff;
+}
+
+.wpap-user-cap-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+}
+
+.wpap-user-cap-row.is-granted {
+    background: #ecfdf5;
+    border-color: #6ee7b7;
+}
+
+.wpap-user-cap-row.is-denied {
+    background: #fef2f2;
+    border-color: #fca5a5;
+}
+
+.wpap-inherited-hint {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+.wpap-inherited-hint.has-role-cap {
+    color: #059669;
+}
+
+.wpap-inherited-hint.no-role-cap {
+    color: #94a3b8;
+}
+
+/* Configurações */
+.wpap-settings-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+@media (max-width: 960px) {
+    .wpap-settings-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.wpap-toggle-line {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    padding: 6px 0;
+}
+
+/* Modal */
+.wpap-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.wpap-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+}
+
+.wpap-modal-dialog {
+    position: relative;
+    background: #ffffff;
+    width: 92%;
+    max-width: 720px;
+    max-height: 85vh;
+    border-radius: 10px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+    z-index: 2;
+    overflow: hidden;
+}
+
+.wpap-modal-header {
+    padding: 16px 20px;
+    background: #0f172a;
+    color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.wpap-modal-header h3 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.wpap-modal-close {
+    background: none;
+    border: none;
+    color: #cbd5e1;
+    font-size: 24px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.wpap-modal-body {
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.wpap-modal-footer {
+    padding: 12px 20px;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    text-align: right;
+}
+
+.wpap-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.wpap-detail-item {
+    background: #f8fafc;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+}
+
+.wpap-detail-item strong {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: #64748b;
+}
+
+.wpap-json-pre {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 14px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 12px;
+    line-height: 1.5;
+}

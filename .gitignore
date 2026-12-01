@@ -1,0 +1,20 @@
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDEs e editores
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Pacotes e builds locais
+*.zip
+*.tar.gz
+*.log
+
+# Dependências (caso adicionadas futuramente)
+node_modules/
+vendor/
