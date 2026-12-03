@@ -45,13 +45,47 @@ final class WP_Auditoria_Permissoes
         register_activation_hook(WPAP_PLUGIN_FILE, array($this, 'activate'));
         register_deactivation_hook(WPAP_PLUGIN_FILE, array($this, 'deactivate'));
         add_action('plugins_loaded', array($this, 'init'));
+        add_action('wp_initialize_site', array($this, 'on_new_multisite_blog'), 900);
         add_filter('plugin_action_links_' . plugin_basename(WPAP_PLUGIN_FILE), array($this, 'plugin_action_links'));
     }
 
     /**
-     * Ativação do plugin: cria a tabela de auditoria, agenda rotina de limpeza e garante capacidades
+     * Ativação do plugin: suporta site único e Multisite (network-wide)
      */
-    public function activate()
+    public function activate($network_wide = false)
+    {
+        if (is_multisite() && $network_wide) {
+            $site_ids = get_sites(array('fields' => 'ids', 'number' => 0));
+            foreach ($site_ids as $site_id) {
+                switch_to_blog((int) $site_id);
+                $this->activate_single_site();
+                restore_current_blog();
+            }
+            return;
+        }
+
+        $this->activate_single_site();
+    }
+
+    /**
+     * Inicializa automaticamente um novo subsite criado em rede Multisite
+     */
+    public function on_new_multisite_blog($new_site)
+    {
+        if (!function_exists('is_plugin_active_for_network')) {
+            require_once ABSPATH . 'wp-admin/includes/plugin.php';
+        }
+        if (is_plugin_active_for_network(plugin_basename(WPAP_PLUGIN_FILE))) {
+            switch_to_blog((int) $new_site->blog_id);
+            $this->activate_single_site();
+            restore_current_blog();
+        }
+    }
+
+    /**
+     * Ativação em um site específico: cria tabela, agenda limpeza e garante capacidades
+     */
+    private function activate_single_site()
     {
         self::create_tables();
         update_option('wpap_db_version', WPAP_DB_VERSION);
@@ -82,8 +116,18 @@ final class WP_Auditoria_Permissoes
     /**
      * Desativação do plugin: remove eventos agendados do WP-Cron
      */
-    public function deactivate()
+    public function deactivate($network_wide = false)
     {
+        if (is_multisite() && $network_wide) {
+            $site_ids = get_sites(array('fields' => 'ids', 'number' => 0));
+            foreach ($site_ids as $site_id) {
+                switch_to_blog((int) $site_id);
+                wp_clear_scheduled_hook('wpap_daily_log_cleanup');
+                restore_current_blog();
+            }
+            return;
+        }
+
         wp_clear_scheduled_hook('wpap_daily_log_cleanup');
     }
 
